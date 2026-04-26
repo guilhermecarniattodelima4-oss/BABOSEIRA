@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Baboseira Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+    }
+
+    header {
+      background: #111;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #fff;
+    }
+
+    header h1 {
+      color: #fff;
+    }
+
+    .search-box input {
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .product {
+      background: #111;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      transition: 0.3s;
+      border: 1px solid #fff;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+      border-color: #00ffcc;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #00ffcc;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .cart {
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 300px;
+      height: 100%;
+      background: #111;
+      border-left: 2px solid #fff;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .cart h2 {
+      margin-top: 0;
+    }
+
+    .form {
+      margin-top: 20px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .highlight {
+      color: #00ffcc;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>BABOSEIRA</h1>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Buscar produtos..." onkeyup="searchProduct()">
+  </div>
+</header>
+
+<div class="container">
+  <h2 class="highlight">Produtos</h2>
+  <div class="products" id="productList"></div>
+</div>
+
+<div class="cart">
+  <h2>Carrinho</h2>
+  <ul id="cartItems"></ul>
+  <p>Total: R$ <span id="total">0</span></p>
+
+  <div class="form">
+    <h3>Cadastro</h3>
+    <input type="text" placeholder="Nome">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Senha">
+
+    <h3>Pagamento</h3>
+    <select id="payment">
+      <option value="pix">PIX</option>
+      <option value="card">Cartão Parcelado</option>
+    </select>
+
+    <button onclick="checkout()">Finalizar Compra</button>
+  </div>
+</div>
+
+<script>
+  const products = [
+    { name: "Camiseta Estilosa", price: 79 },
+    { name: "Tênis Top", price: 199 },
+    { name: "Relógio Premium", price: 299 },
+    { name: "Boné Street", price: 49 }
+  ];
+
+  let cart = [];
+
+  function renderProducts(list = products) {
+    const container = document.getElementById("productList");
+    container.innerHTML = "";
+
+    list.forEach((p, index) => {
+      container.innerHTML += `
+        <div class="product">
+          <h3>${p.name}</h3>
+          <p>R$ ${p.price}</p>
+          <button onclick="addToCart(${index})">Comprar</button>
+        </div>
+      `;
+    });
+  }
+
+  function addToCart(index) {
+    cart.push(products[index]);
+    updateCart();
+  }
+
+  function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+    const totalEl = document.getElementById("total");
+
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    cart.forEach(item => {
+      total += item.price;
+      cartItems.innerHTML += `<li>${item.name} - R$ ${item.price}</li>`;
+    });
+
+    totalEl.innerText = total;
+  }
+
+  function searchProduct() {
+    const value = document.getElementById("search").value.toLowerCase();
+    const filtered = products.filter(p => p.name.toLowerCase().includes(value));
+    renderProducts(filtered);
+  }
+
+  function checkout() {
+    const payment = document.getElementById("payment").value;
+
+    if (cart.length === 0) {
+      alert("Carrinho vazio!");
+      return;
+    }
+
+    if (payment === "pix") {
+      alert("Pagamento via PIX selecionado! (Simulação)");
+    } else {
+      alert("Pagamento parcelado no cartão! (Simulação)");
+    }
+
+    cart = [];
+    updateCart();
+  }
+
+  renderProducts();
+</script>
+
+</body>
+</html>
